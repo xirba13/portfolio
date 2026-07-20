@@ -150,7 +150,7 @@ export function buildNarrative(data: PortfolioData): string[] {
     ).length;
     paragraphs.push(
       `${firstName} writes software the way some people keep a sketchbook: around one obsession. ` +
-        `${themed} of ${repos.length} public repositories orbit the same subject — “${theme.word}” — ` +
+        `${themed} of ${repos.length} public repositories orbit the same subject — “${siteConfig.themeLabel ?? theme.word}” — ` +
         `and each one attacks it from a different angle: editing its saves, predicting its randomness, ` +
         `even digging up its history.`,
     );
