@@ -11,7 +11,7 @@ import { siteConfig } from "@/site.config";
 export async function generateMetadata(): Promise<Metadata> {
   // Next dedupes this fetch with the one in page.tsx — no extra API cost.
   const { profile } = await loadPortfolio(siteConfig.username);
-  const title = `${profile.name} · a hand-drawn portfolio`;
+  const title = `${profile.name} - a hand-drawn portfolio`;
   const description =
     profile.bio ??
     `The GitHub life of @${profile.login}, redrawn in black marker: ${profile.publicRepos} repositories, one obsession, zero colors.`;
