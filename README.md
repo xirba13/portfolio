@@ -1,5 +1,7 @@
 # xirba13 — a hand-drawn portfolio
 
+Made with Anthropic Claude Fable 5
+
 A single-page portfolio generated automatically from a GitHub profile and drawn
 entirely in **black marker on paper**: black typography, warm off-white background,
 no colors, no gradients, no shadows. Rough borders, sticky notes, scribbled circles,
