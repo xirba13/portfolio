@@ -1,0 +1,244 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #faf7f0;
+  --color-ink: #191714;
+  --color-ink-soft: #59544b;
+  --color-ink-faint: #b3ada1;
+
+  --font-display: "Fraunces Variable", Georgia, "Times New Roman", serif;
+  --font-hand: "Caveat Variable", "Comic Sans MS", cursive;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+/* ------------------------------------------------------------------ */
+/* base                                                                */
+/* ------------------------------------------------------------------ */
+
+/* ------------------------------------------------------------------ */
+/* dark mode — the paper becomes a chalkboard, the marker becomes     */
+/* chalk. Same four tokens, flipped; everything else follows.         */
+/* ------------------------------------------------------------------ */
+
+:root {
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --color-paper: #16140f;
+  --color-ink: #f0ebdf;
+  --color-ink-soft: #a8a294;
+  --color-ink-faint: #555047;
+  color-scheme: dark;
+}
+
+/* no-JS fallback: follow the system when no explicit choice is set */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --color-paper: #16140f;
+    --color-ink: #f0ebdf;
+    --color-ink-soft: #a8a294;
+    --color-ink-faint: #555047;
+    color-scheme: dark;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  transition: background-color 240ms ease, color 240ms ease;
+}
+
+/* theme-dependent labels inside the toggle button */
+[data-theme="dark"] .show-in-light,
+.show-in-dark {
+  display: none;
+}
+[data-theme="dark"] .show-in-dark {
+  display: inline-flex;
+}
+
+body {
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-variation-settings: "SOFT" 60, "WONK" 1;
+  letter-spacing: -0.015em;
+}
+
+/* wavy ink underline for inline links — cheap, native, hand-drawn */
+.ink-link {
+  text-decoration-line: underline;
+  text-decoration-style: wavy;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+  text-decoration-color: var(--color-ink-faint);
+  transition: text-decoration-color 160ms ease, text-underline-offset 160ms ease;
+}
+.ink-link:hover,
+.ink-link:focus-visible {
+  text-decoration-color: var(--color-ink);
+  text-underline-offset: 6px;
+}
+
+:focus-visible {
+  outline: 2px dashed var(--color-ink);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+/* ------------------------------------------------------------------ */
+/* hand-drawn borders — the uneven radii make straight CSS borders     */
+/* look pulled by hand                                                 */
+/* ------------------------------------------------------------------ */
+
+.rough {
+  border: 2px solid var(--color-ink);
+  border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+}
+.rough-alt {
+  border: 2px solid var(--color-ink);
+  border-radius: 15px 255px 15px 225px / 225px 15px 255px 15px;
+}
+.rough-sm {
+  border: 1.5px solid var(--color-ink);
+  border-radius: 125px 10px 105px 10px / 10px 105px 10px 125px;
+}
+.rough-dashed {
+  border: 1.5px dashed var(--color-ink-soft);
+  border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+}
+
+/* sketched button: rough border + tiny offset "second pass" of ink */
+.sketch-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: 2px solid var(--color-ink);
+  border-radius: 225px 12px 205px 12px / 12px 205px 12px 225px;
+  padding: 0.65rem 1.35rem;
+  font-family: var(--font-hand);
+  font-size: 1.35rem;
+  font-weight: 600;
+  line-height: 1;
+  background: var(--color-paper);
+  transition: transform 160ms ease;
+}
+.sketch-btn::after {
+  content: "";
+  position: absolute;
+  inset: -5px;
+  border: 1.5px solid var(--color-ink);
+  border-radius: 12px 225px 12px 205px / 205px 12px 225px 12px;
+  opacity: 0;
+  transition: opacity 160ms ease;
+  pointer-events: none;
+}
+.sketch-btn:hover,
+.sketch-btn:focus-visible {
+  transform: rotate(-0.6deg) translateY(-1px);
+}
+.sketch-btn:hover::after,
+.sketch-btn:focus-visible::after {
+  opacity: 1;
+}
+.sketch-btn--solid {
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+
+/* diagonal pencil hatching, used as monochrome "highlight" */
+.hatch {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent 0 5px,
+    color-mix(in srgb, var(--color-ink) 14%, transparent) 5px 6.5px
+  );
+}
+
+/* faint dot-grid, like graph paper — used sparingly */
+.dotgrid {
+  background-image: radial-gradient(
+    color-mix(in srgb, var(--color-ink) 16%, transparent) 1px,
+    transparent 1px
+  );
+  background-size: 22px 22px;
+}
+
+/* ------------------------------------------------------------------ */
+/* motion — small, cheap, respectful                                   */
+/* ------------------------------------------------------------------ */
+
+@keyframes wiggle {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-1.6deg); }
+  75% { transform: rotate(1.6deg); }
+}
+.wiggle-hover:hover {
+  animation: wiggle 380ms ease-in-out;
+}
+
+@keyframes bob {
+  0%, 100% { transform: translateY(0) rotate(var(--bob-rot, 0deg)); }
+  50% { transform: translateY(-7px) rotate(var(--bob-rot, 0deg)); }
+}
+.bob {
+  animation: bob 5.5s ease-in-out infinite;
+}
+.bob-slow {
+  animation: bob 8s ease-in-out infinite;
+}
+
+/* scroll reveal (toggled by the <Reveal> client component) */
+.reveal {
+  opacity: 0;
+  transform: translateY(16px) rotate(-0.3deg);
+  transition: opacity 600ms ease, transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal-shown {
+  opacity: 1;
+  transform: none;
+}
+
+/* stroke draw-in for SVG doodles */
+.draw path,
+.draw line,
+.draw ellipse,
+.draw circle {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 900ms ease 150ms;
+}
+.reveal-shown .draw path,
+.reveal-shown .draw line,
+.reveal-shown .draw ellipse,
+.reveal-shown .draw circle,
+.draw.draw-now path,
+.draw.draw-now line {
+  stroke-dashoffset: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .bob, .bob-slow, .wiggle-hover:hover { animation: none; }
+  .draw path, .draw line, .draw ellipse, .draw circle {
+    stroke-dashoffset: 0;
+    transition: none;
+  }
+}
