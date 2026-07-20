@@ -33,7 +33,7 @@ export const siteConfig = {
   ],
 
   /** Pretty label for the auto-detected theme word, used in the About narrative. */
-  themeLabel: "battle cats",
+  themeLabel: "The Battle Cats",
   
   /** Extra hand-drawn badges appended to the derived tech stack. */
   extraStack: ["reverse engineering", "save formats", "seed math", "Nintendo Switch", "randomizers"],
