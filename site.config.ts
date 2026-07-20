@@ -32,6 +32,9 @@ export const siteConfig = {
     "Number-Sorting-Game",
   ],
 
+  /** Pretty label for the auto-detected theme word, used in the About narrative. */
+  themeLabel: "battle cats",
+  
   /** Extra hand-drawn badges appended to the derived tech stack. */
   extraStack: ["reverse engineering", "save formats", "seed math", "Nintendo Switch", "randomizers"],
 };
