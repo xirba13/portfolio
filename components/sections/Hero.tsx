@@ -59,7 +59,7 @@ export function Hero({ data }: { data: PortfolioData }) {
               on GitHub — {tagline.replace(/\.$/, "")}
               {theme ? (
                 <>
-                  {" "}
+                  {". "}
                   It’s mostly <Circled>{theme.word}</Circled>.
                 </>
               ) : null}
