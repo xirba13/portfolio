@@ -61,7 +61,7 @@ function ProjectCard({ repo, index }: { repo: Repo; index: number }) {
 }
 
 export function Projects({ data }: { data: PortfolioData }) {
-  const featured = pickFeatured(data.repos);
+  const featured = pickFeatured(data);
 
   return (
     <section

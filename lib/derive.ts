@@ -13,10 +13,10 @@ import type {
 
 export function season(iso: string): string {
   const d = new Date(iso);
-  const m = d.getMonth();
-  const y = d.getFullYear();
-  if (m === 11) return `winter ${y + 1}`;
-  if (m <= 1) return `winter ${y}`;
+  const m = d.getUTCMonth();
+  const y = d.getUTCFullYear();
+  // Always the calendar year of the date, so December never reads as next year.
+  if (m === 11 || m <= 1) return `winter ${y}`;
   if (m <= 4) return `spring ${y}`;
   if (m <= 7) return `summer ${y}`;
   return `autumn ${y}`;
@@ -118,14 +118,19 @@ export function dominantTheme(repos: Repo[]): { word: string; share: number } | 
   return best && best.share >= 0.5 ? best : null;
 }
 
-const AI_CREDITS = ["chatgpt", "gemini", "claude", "copilot"];
+/** Model names count too: "GPT 5.6" is ChatGPT, "Opus 5.5" is Claude. */
+const AI_CREDITS: { tool: string; pattern: RegExp }[] = [
+  { tool: "ChatGPT", pattern: /\bchatgpt\b|\bgpt[- ]?\d/i },
+  { tool: "Gemini", pattern: /\bgemini\b/i },
+  { tool: "Claude", pattern: /\bclaude\b|\b(?:opus|sonnet|haiku|fable) \d/i },
+  { tool: "Copilot", pattern: /\bcopilot\b/i },
+];
 
 export function aiCreditedRepos(repos: Repo[]): { repo: Repo; tool: string }[] {
   const out: { repo: Repo; tool: string }[] = [];
   for (const repo of repos) {
-    const text = (repo.description ?? "").toLowerCase();
-    const tool = AI_CREDITS.find((t) => text.includes(t));
-    if (tool) out.push({ repo, tool: tool === "chatgpt" ? "ChatGPT" : tool[0].toUpperCase() + tool.slice(1) });
+    const credit = AI_CREDITS.find(({ pattern }) => pattern.test(repo.description ?? ""));
+    if (credit) out.push({ repo, tool: credit.tool });
   }
   return out;
 }
@@ -251,11 +256,10 @@ export function buildFunFacts(data: PortfolioData): FunFact[] {
 
   const credits = aiCreditedRepos(repos);
   if (credits.length > 0) {
+    const tools = [...new Set(credits.map((c) => c.tool))];
     facts.push({
-      title: `${credits.length} AI co-pilots credited`,
-      detail: `README descriptions name ${[...new Set(credits.map((c) => c.tool))].join(
-        ", ",
-      )} as collaborators. Radical transparency, or just good manners.`,
+      title: `${tools.length} AI co-pilot${tools.length === 1 ? "" : "s"} credited`,
+      detail: `${credits.length} of ${repos.length} repo descriptions name ${tools.join(", ")}. Radical transparency, or just good manners.`,
     });
   }
 
@@ -268,9 +272,8 @@ export function buildFunFacts(data: PortfolioData): FunFact[] {
     });
   }
 
-  const forked = repos.filter((r) => r.forks > 0);
-  if (forked.length > 0) {
-    const f = forked[0];
+  const f = [...repos].sort((a, b) => b.forks - a.forks)[0];
+  if (f && f.forks > 0) {
     facts.push({
       title: `forked ${f.forks}× by strangers`,
       detail: `${f.name} has been copied and carried on by other people. The best compliment on GitHub.`,
@@ -299,7 +302,8 @@ export function buildFunFacts(data: PortfolioData): FunFact[] {
 /* featured projects                                                   */
 /* ------------------------------------------------------------------ */
 
-export function pickFeatured(repos: Repo[]): Repo[] {
+export function pickFeatured({ repos, pinned }: PortfolioData): Repo[] {
+  if (pinned && pinned.length > 0) return pinned;
   if (siteConfig.featured.length > 0) {
     const byName = new Map(repos.map((r) => [r.name, r]));
     const picked = siteConfig.featured

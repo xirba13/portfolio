@@ -41,6 +41,8 @@ export interface Contributions {
 export interface PortfolioData {
   profile: Profile;
   repos: Repo[];
+  /** repos pinned on the GitHub profile, or null when they could not be read (no token) */
+  pinned: Repo[] | null;
   contributions: Contributions | null;
   /** true when the data came from the live GitHub API, false when the bundled snapshot was used */
   live: boolean;

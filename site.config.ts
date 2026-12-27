@@ -6,7 +6,7 @@ export const siteConfig = {
   username: "xirba13",
 
   /** Canonical URL of the deployed portfolio (used for SEO metadata). */
-  siteUrl: "https://xirba13.com",
+  siteUrl: "https://www.xirba13.com",
 
   /**
    * Repos that are live on the web somewhere.
@@ -20,8 +20,9 @@ export const siteConfig = {
   } as Record<string, { url: string; label: string }>,
 
   /**
-   * Repo names to feature, in order. Leave empty to auto-pick
-   * (stars first, then recency, forks last).
+   * Backup for the projects section. The repos pinned on the GitHub profile are
+   * used when GITHUB_TOKEN is set; without it, these are shown, in order.
+   * Leave empty to auto-pick (stars first, then recency, forks last).
    */
   featured: [
     "battle-cats-gacha-explorer",
@@ -29,7 +30,7 @@ export const siteConfig = {
     "Batte-Cats-Gacha-Path-Finder",
     "nyanco",
     "2ship2harkinian-archipelago",
-    "Number-Sorting-Game",
+    "Skylanders-Wii-Virtual-Portal",
   ],
 
   /** Pretty label for the auto-detected theme word, used in the About narrative. */

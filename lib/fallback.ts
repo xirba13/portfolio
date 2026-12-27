@@ -1,9 +1,9 @@
 import type { PortfolioData } from "./types";
 
 /**
- * Snapshot of public data from github.com/xirba13 (July 2026).
- * Used only when the live GitHub API is unavailable or rate-limited,
- * so the page never renders empty. Dates marked approximate are
+ * Snapshot of public data from github.com/xirba13 (July 2026, one repo added in December).
+ * Used only when GitHub is unavailable during a build or in local
+ * development, so the page never renders empty. Dates marked approximate are
  * displayed at season/year granularity only.
  */
 export const fallbackData: PortfolioData = {
@@ -19,7 +19,7 @@ export const fallbackData: PortfolioData = {
     createdAt: "2023-01-01T00:00:00Z", // approximate (year is reliable)
     followers: 2,
     following: 0,
-    publicRepos: 6,
+    publicRepos: 7,
   },
   repos: [
     {
@@ -107,6 +107,21 @@ export const fallbackData: PortfolioData = {
       isFork: true,
       forkedFrom: "HarbourMasters/2ship2harkinian",
     },
+    {
+      name: "Skylanders-Wii-Virtual-Portal",
+      description:
+        "A homebrew project for the Wii made with ChatGPT that imitates the Skylanders Portal of Power in software.",
+      htmlUrl: "https://github.com/xirba13/Skylanders-Wii-Virtual-Portal",
+      homepage: null,
+      language: "Python",
+      stars: 4,
+      forks: 0,
+      topics: [],
+      createdAt: "2026-09-14T00:00:00Z",
+      pushedAt: "2026-09-20T00:00:00Z",
+      isFork: false,
+    },
   ],
+  pinned: null,
   contributions: null,
 };

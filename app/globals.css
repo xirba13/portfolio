@@ -204,10 +204,13 @@ h1, h2, h3 {
   animation: bob 8s ease-in-out infinite;
 }
 
-/* scroll reveal (toggled by the <Reveal> client component) */
-.reveal {
+/* scroll reveal (toggled by the <Reveal> client component).
+   Hidden only when scripts run (data-js), so no-JS visitors see everything. */
+:where([data-js]) .reveal {
   opacity: 0;
   transform: translateY(16px) rotate(-0.3deg);
+}
+.reveal {
   transition: opacity 600ms ease, transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 .reveal-shown {
@@ -216,10 +219,10 @@ h1, h2, h3 {
 }
 
 /* stroke draw-in for SVG doodles */
-.draw path,
-.draw line,
-.draw ellipse,
-.draw circle {
+:where([data-js]) .draw path,
+:where([data-js]) .draw line,
+:where([data-js]) .draw ellipse,
+:where([data-js]) .draw circle {
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
   transition: stroke-dashoffset 900ms ease 150ms;

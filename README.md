@@ -27,9 +27,11 @@ npm run dev        # http://localhost:3000
 npm run build      # production build
 ```
 
-Optional: copy `.env.example` to `.env.local` and set `GITHUB_TOKEN`
-(a classic PAT with **no scopes**) to raise the GitHub API rate limit
-from 60 to 5,000 requests/hour. The site works fine without it.
+Recommended: copy `.env.example` to `.env.local` and set `GITHUB_TOKEN`
+(a classic PAT with **no scopes**). The projects section then follows the repos
+pinned on your GitHub profile, and the API rate limit goes from 60 to 5,000
+requests/hour. Without a token, GitHub does not expose pins, so the `featured`
+list in `site.config.ts` is shown instead.
 
 ## How the data flows
 
@@ -37,10 +39,10 @@ from 60 to 5,000 requests/hour. The site works fine without it.
 site.config.ts (username)
         │
         ▼
-lib/github.ts ──► GitHub REST API (profile + repos)      ┐ cached 1h (ISR),
-              ──► jogruber contributions API (last year) ┘ each degrades alone
+lib/github.ts ──► GitHub API (profile + repos + pins)    ┐ cached 1h (ISR),
+              ──► jogruber contributions API (last year) ┘ graph is optional
         │                    │
-        │ (API unavailable?) ▼
+        │ (down at build?)   ▼
         └──────► lib/fallback.ts (bundled snapshot — page never renders empty)
         ▼
 lib/derive.ts   theme detection, narrative, timeline (season-granular dates),
@@ -54,8 +56,8 @@ app/page.tsx    nine sections, rendered on the server, ~6 kB of page JS
   hero tagline, the About narrative and the fun facts around it.
 - **AI-credit detection**: repos whose descriptions credit ChatGPT / Gemini /
   Claude are surfaced honestly on a sticky note.
-- **Snapshot mode**: if the unauthenticated API is rate-limited, a bundled
-  snapshot renders instead, dates displayed at season/year granularity only,
+- **When GitHub fails**: the running site keeps its last good page and retries.
+  Only a build (or local dev) with no earlier page uses the bundled snapshot, dates displayed at season/year granularity only,
   and the footer says "snapshot mode".
 
 ## Folder structure
@@ -76,7 +78,7 @@ site.config.ts        the one file you edit
 1. Push this folder to a GitHub repository.
 2. Go to [vercel.com/new](https://vercel.com/new), import the repo. Next.js is
    auto-detected — no configuration needed.
-3. (Optional) add `GITHUB_TOKEN` under *Settings → Environment Variables*.
+3. (Recommended, needed for pinned repos) add `GITHUB_TOKEN` under *Settings → Environment Variables*.
 4. Deploy. Every push to `main` redeploys automatically; the page also
    re-fetches GitHub data at most once per hour (ISR) between deploys.
 5. Custom domain: *Settings → Domains* → add e.g. `xirba13.com`, then create

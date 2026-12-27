@@ -42,9 +42,10 @@ export const viewport: Viewport = {
 
 /**
  * Applies the saved (or system) theme before first paint, so a dark-mode
- * visitor never sees a white flash. Runs before hydration; must stay tiny.
+ * visitor never sees a white flash, and marks the page as scripted (data-js),
+ * which is what allows the CSS to hide content until it scrolls into view. Runs before hydration; must stay tiny.
  */
-const themeInit = `(function(){try{var t=localStorage.getItem("theme");if(t!=="dark"&&t!=="light"){t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.dataset.theme=t}catch(e){}})()`;
+const themeInit = `(function(){document.documentElement.dataset.js="";try{var t=localStorage.getItem("theme");if(t!=="dark"&&t!=="light"){t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.dataset.theme=t}catch(e){}})()`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
